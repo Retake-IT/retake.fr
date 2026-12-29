@@ -1,7 +1,8 @@
 name: Regenerate pnpm-lock
 
 on:
-  workflow_dispatch:
+  push:
+    branches: [chore/bump-next-15-5-29]
 
 permissions:
   contents: write
