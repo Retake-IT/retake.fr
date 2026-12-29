@@ -1,0 +1,13 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+PROBE_MARKER_XYZ_987654321
+
+importers:
+  .:
+    dependencies:
+      next:
+        specifier: ^15.5.29
