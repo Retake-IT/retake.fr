@@ -1,0 +1,35 @@
+name: Regen lockfile
+
+on:
+  push:
+    branches: [chore/bump-sharp-0-35-5]
+
+permissions:
+  contents: write
+
+jobs:
+  regen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: pnpm/action-setup@v6
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - name: Regenerate pnpm lockfile
+        run: pnpm install --lockfile-only
+
+      - name: Commit lockfile
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet pnpm-lock.yaml; then
+            git add pnpm-lock.yaml
+            git commit -m "chore: regenerate pnpm-lock.yaml"
+            git push
+          fi
